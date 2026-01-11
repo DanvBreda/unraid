@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  unraid-dashboard:
+    build: .
+    container_name: unraid-dashboard
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      # MariaDB Database Configuration
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_USER=unraid
+      - DB_PASSWORD=your_secure_password_here
+      - DB_NAME=unraid_dashboard
+    volumes:
+      # Mount Docker socket to access Docker API
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Optional: Mount for persistent data
+      - ./data:/app/data
+    networks:
+      - unraid-network
+    # depends_on:
+    #   - mariadb
+
+  # mariadb:
+  #   image: mariadb:latest
+  #   container_name: unraid-mariadb
+  #   restart: unless-stopped
+  #   environment:
+  #     - MYSQL_ROOT_PASSWORD=root_password_here
+  #     - MYSQL_DATABASE=unraid_dashboard
+  #     - MYSQL_USER=unraid
+  #     - MYSQL_PASSWORD=your_secure_password_here
+  #   volumes:
+  #     # Persistent database storage
+  #     - mariadb-data:/var/lib/mysql
+  #     # Optional: Custom configuration
+  #     - ./mysql-config:/etc/mysql/conf.d
+  #   ports:
+  #     - "3306:3306"
+  #   networks:
+  #     - unraid-network
+
+networks:
+  unraid-network:
+    driver: bridge
+
+volumes:
+  mariadb-data:
+    driver: local

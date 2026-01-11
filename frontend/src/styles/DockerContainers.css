@@ -1,0 +1,260 @@
+.docker-containers {
+  width: 100%;
+}
+
+.containers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.containers-header h2 {
+  color: #4CAF50;
+  font-size: 1.5rem;
+}
+
+.refresh-btn {
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.containers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.container-card {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid #333;
+  transition: all 0.3s ease;
+}
+
+.container-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.container-card.running {
+  border-left: 4px solid #4CAF50;
+}
+
+.container-card.exited {
+  border-left: 4px solid #888;
+}
+
+.container-card.paused {
+  border-left: 4px solid #FF9800;
+}
+
+.container-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.container-header h3 {
+  color: #fff;
+  font-size: 1.2rem;
+  word-break: break-word;
+  flex: 1;
+}
+
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-badge.running {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4CAF50;
+  border: 1px solid #4CAF50;
+}
+
+.status-badge.exited {
+  background: rgba(136, 136, 136, 0.2);
+  color: #888;
+  border: 1px solid #888;
+}
+
+.status-badge.paused {
+  background: rgba(255, 152, 0, 0.2);
+  color: #FF9800;
+  border: 1px solid #FF9800;
+}
+
+.container-info p {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin: 0.6rem 0;
+  word-break: break-word;
+}
+
+.container-info strong {
+  color: #fff;
+}
+
+.resource-usage {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #1a1a1a;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.usage-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.usage-label {
+  color: #aaa;
+  font-weight: 500;
+}
+
+.usage-value {
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+.usage-percent {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.ports {
+  margin: 1rem 0;
+}
+
+.ports strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #aaa;
+}
+
+.port-badge {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  margin: 0.2rem 0.3rem 0.2rem 0;
+  background: #1a1a1a;
+  border: 1px solid #4CAF50;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #4CAF50;
+  font-family: monospace;
+}
+
+.container-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.action-btn.start {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.action-btn.start:hover {
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.action-btn.stop {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+}
+
+.action-btn.stop:hover {
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+.action-btn.restart {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+  color: white;
+}
+
+.action-btn.restart:hover {
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .containers-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .container-card {
+    padding: 1rem;
+  }
+
+  .containers-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .refresh-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-card {
+    padding: 0.8rem;
+  }
+
+  .container-header h3 {
+    font-size: 1rem;
+  }
+
+  .container-info p {
+    font-size: 0.85rem;
+  }
+
+  .action-btn {
+    min-width: 70px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
